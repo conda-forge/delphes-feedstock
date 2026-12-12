@@ -1,0 +1,53 @@
+From 7f2b717c96671e78b6724b27aceea2580c9ce73a Mon Sep 17 00:00:00 2001
+From: Pavel Demin <pavel.demin@uclouvain.be>
+Date: Tue, 17 Mar 2026 10:35:55 +0100
+Subject: [PATCH] fix neutral energy calculation in SimpleCalorimeter
+
+---
+ modules/SimpleCalorimeter.cc | 26 ++++++++------------------
+ 1 file changed, 8 insertions(+), 18 deletions(-)
+
+diff --git a/modules/SimpleCalorimeter.cc b/modules/SimpleCalorimeter.cc
+index 7670b5632..1c3c40331 100644
+--- a/modules/SimpleCalorimeter.cc
++++ b/modules/SimpleCalorimeter.cc
+@@ -443,24 +443,6 @@ void SimpleCalorimeter::Process()
+       }
+       continue;
+     }
+-    else
+-    {
+-
+-      particle = static_cast<Candidate *>(fParticleInputArray->At(number));
+-      momentum = particle->Momentum;
+-
+-      energy = momentum.E() * fTrackFractions[number];
+-
+-      if(fTrackFractions[number] > 1.0E-9)
+-      {
+-        // compute total neutral energy
+-        fNeutralEnergy += energy;
+-        if(particle->IsPU) fNeutralEnergyFromPU += energy;
+-      }
+-    }
+-
+-    // fill current tower
+-    energy = momentum.E() * fTowerFractions[number];
+ 
+     // check for photon and electron hits in current tower
+     if(flags & 2) ++fTowerPhotonHits;
+@@ -471,6 +453,14 @@ void SimpleCalorimeter::Process()
+ 
+     // fill current tower
+     energy = momentum.E() * fTowerFractions[number];
++
++    if(!(flags & 1))
++    {
++      // compute total neutral energy
++      fNeutralEnergy += energy;
++      if(particle->IsPU) fNeutralEnergyFromPU += energy;
++    }
++
+     if(fTower) // add only if tower exists
+     {
+       fTowerEnergy += energy;
