@@ -15,6 +15,10 @@ source:
     # Remove when the upstream CMake build supports an external FastJet
     # c.f. https://github.com/delphes/delphes/issues/210
     - unvendor-fastjet.patch
+    # SimpleCalorimeter indexes the track fractions with a particle index, which
+    # reads out of bounds. Remove at the next release after v3.5.1.
+    # c.f. https://github.com/delphes/delphes/commit/7f2b717c96671e78b6724b27aceea2580c9ce73a
+    - fix-neutral-energy-calculation.patch
 
 build:
   number: 5
