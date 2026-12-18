@@ -19,7 +19,7 @@ fastjet_contrib:
 fastjet_cxx:
 - '3.5'
 pythia8:
-- '8.312'
+- '8.318'
 root_base:
 - 6.42.2
 root_cxx_standard:
