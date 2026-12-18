@@ -21,7 +21,7 @@ macos_machine:
 pythia8:
 - '8.312'
 root_base:
-- 6.40.4
+- 6.42.2
 root_cxx_standard:
 - '23'
 target_platform:
