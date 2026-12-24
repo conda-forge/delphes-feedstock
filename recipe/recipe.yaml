@@ -21,7 +21,7 @@ source:
     - fix-neutral-energy-calculation.patch
 
 build:
-  number: 6
+  number: 7
   skip:
     - win
   script:
